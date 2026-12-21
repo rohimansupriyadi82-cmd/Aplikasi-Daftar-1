@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daftar 1 · SDN Muara Bakti 01</title>
+<title>Daftar 1 · Data Sekolah</title>
 <style>
 :root{--ink:#1b2a52;--ink2:#2a3d75;--paper:#eef1f6;--card:#fff;--line:#d5dbe8;--txt:#18203a;--mut:#667090;--kapur:#f4c430;--bata:#b3361f;--ok:#1f7a55;--r:10px}
 *{box-sizing:border-box}
@@ -113,37 +113,22 @@ main.in{animation:fin .4s ease both}@keyframes fin{from{opacity:0;transform:tran
   <div class="foot">
     <button class="btn" id="exp">Simpan cadangan</button>
     <button class="btn" id="imp">Buka cadangan</button>
-    <button class="btn" id="rst">Kembalikan data awal</button>
+    <button class="btn" id="rst">Kembalikan data contoh</button>
     <input type="file" id="file" accept=".json" hidden>
   </div>
 </aside>
 <main id="main"></main>
 <div class="toast" id="toast" role="status"></div>
 <script>
-const KEY='daftar1-muarabakti01';
-const G=(a)=>({nama:a[0],tl:'BEKASI',tgl:a[1],lp:a[2],nip:a[3],nuptk:a[4],tugas:a[5],pend:a[6],gol:a[7]||'',ket:'',nik:'',email:''});
-const SEED={
- cfg:{sekolah:'SDN MUARA BAKTI 01',tanggal:'2026-12-31',tp:'2026/2027',tempat:'Babelan',kepsek:'NURBAITI, S.Pd.SD',nip:'198407182008012004',alamat:'Jl. Bayangkara Rt. 012/007 Desa Muarabakti, Kecamatan Babelan, Kabupaten Bekasi',surel:'sdnmuarabakti1@gmail.com',jpPjok:3,jpSunda:2,beban:24,rangkap:false},
- guru:[
- G(['ROHIMAH, S.Pd','1968-06-04','P','196806042006042004','4936746648300062','Guru Kelas 3 B','S1','III/d - Penata Tk. I']),
- G(['TUTI ALAWIYAH, S.Pd','1977-07-18','P','197707182007012005','1050755659300003','Guru Kelas 1 A','S1','III/b - Penata Muda Tk. I']),
- G(['MASTUROH, S.Pd','1980-01-16','P','198001062014092001','9438758659300052','Guru Kelas 4 A','S1','III/b - Penata Muda Tk. I']),
- G(['DEDEN NASROLIH, S.Pd','1983-03-21','L','198303212008011003','1653761664200002','Guru Kelas 6','S1','III/a - Penata Muda']),
- G(['IDRIS AFANDI, S.Pd','1988-10-01','L','198810012023211002','9333766668110013','Guru Kelas 5 A','S1','IX (PPPK)']),
- G(['NENENG PAUJIAH, S.Pd','1985-12-16','P','198512162025212007','4548763665300023','Guru Kelas 4 B','S1','IX (PPPK)']),
- G(['IKA KOMALASARI, S.Pd','1989-04-16','P','198904162025212007','4748767668130142','Guru Kelas 2 A','S1','IX (PPPK)']),
- G(['YUNITA HAYATUN, S.Pd','1987-06-22','P','198706222025212012','3954765666300002','Guru Kelas 1 B','S1','IX (PPPK)']),
- G(['ARIE HIDAYAT, S.Pd','1995-03-25','L','199503252025211011','3657773674130032','Guru PAI','S1','IX (PPPK)']),
- G(['ROHIMAN SUPRIYADI','1984-12-18','L','198412182025211003','9550762664200013','Tenaga Administrasi','D2','V (PPPK)']),
- G(['RIZA BAKHTIAR RIVAI, S.Pd','1989-05-21','L','198905212025211035','0853767668110012','Guru Kelas 5 B/Penata Layanan Operasional','S1','IX (PPPK)']),
- G(['MURTAFIATUSSARIFAH, S.Pd','1981-11-10','P','198111102025212005','8343759660300033','Tenaga Administrasi','S1','V (PPPK)']),
- G(['MUHAMAD ANWAR, S.Pd','1999-10-01','L','','4333777678130213','Guru Kelas 3 A/Tenaga Administrasi','S1']),
- G(['WINDI TRY ASTUTI, S.Pd','1999-08-03','','','','Guru Kelas 2 A','S2']),
- G(['RIJAL','1973-10-07','','','','Penjaga SD','SMA'])],
- siswa:[]
-};
-[['Kelas 1 A',1,12,13,'TUTI ALAWIYAH, S.Pd',''],['Kelas 1 B',1,13,12,'YUNITA HAYATUN, S.Pd',''],['Kelas 2 A',2,13,12,'IKA KOMALASARI, S.Pd',''],['Kelas 2 B',2,12,13,'WINDI TRY ASTUTI, S.Pd',''],['Kelas 3 A',3,10,12,'MURTAFIATUSSARIFAH, S.Pd','Sementara (dibagi rata)'],['Kelas 3 B',3,10,12,'ROHIMAH, S.Pd','Sementara (dibagi rata)'],['Kelas 4 A',4,10,11,'MASTUROH, S.Pd',''],['Kelas 4 B',4,9,12,'NENENG PAUJIAH, S.Pd',''],['Kelas 5 A',5,13,11,'IDRIS AFANDI, S.Pd','Sementara (dibagi rata)'],['Kelas 5 B',5,13,11,'RIZA BAKHTIAR RIVAI, S.Pd','Sementara (dibagi rata)'],['Kelas 6',6,9,18,'DEDEN NASROLIH, S.Pd','']]
- .forEach(a=>SEED.siswa.push({nama:a[0],tingkat:a[1],l:a[2],p:a[3],wali:a[4],ket:a[5]}));
+let KEY='daftar1-data';
+/* pakai penyimpanan lama di browser ini bila ada, agar data pengguna tidak hilang */
+try{if(!localStorage.getItem(KEY))KEY=Object.keys(localStorage).find(k=>/^daftar1-/.test(k))||KEY}catch(e){}
+/* DATA CONTOH (fiktif). Ganti lewat menu Import atau edit manual. */
+const G=(nama,tgl,lp,tugas,gol='')=>({nama,tl:'KOTA CONTOH',tgl,lp,nip:'',nuptk:'',tugas,pend:'S1',gol,ket:'Contoh',nik:'',email:''});
+const SEED={sg:true,ss:true,
+ cfg:{sekolah:'SD NEGERI CONTOH',pemda:'PEMERINTAH KABUPATEN CONTOH',dinas:'DINAS PENDIDIKAN',tanggal:'2026-12-31',tp:'2026/2027',tempat:'Kota Contoh',kepsek:'NAMA KEPALA SEKOLAH, S.Pd',nip:'',alamat:'Jalan Contoh No. 1, Kabupaten Contoh',surel:'sekolah@contoh.sch.id',jpPjok:3,jpSunda:2,beban:24,rangkap:false},
+ guru:[G('GURU CONTOH 1, S.Pd','1980-01-01','P','Guru Kelas 1'),G('GURU CONTOH 2, S.Pd','1982-02-02','L','Guru Kelas 2'),G('GURU CONTOH 3, S.Pd','1984-03-03','P','Guru Kelas 3'),G('GURU CONTOH 4, S.Pd','1986-04-04','L','Guru Kelas 4'),G('GURU CONTOH 5, S.Pd','1988-05-05','P','Guru Kelas 5'),G('GURU CONTOH 6, S.Pd','1990-06-06','L','Guru Kelas 6'),G('GURU CONTOH 7, S.Pd','1992-07-07','L','Guru PJOK')],
+ siswa:[1,2,3,4,5,6].map(t=>({nama:'Kelas '+t,tingkat:t,l:10,p:10,wali:'GURU CONTOH '+t+', S.Pd',ket:''}))};
 const GOL=['','I/a - Juru Muda','I/b - Juru Muda Tk. I','I/c - Juru','I/d - Juru Tk. I','II/a - Pengatur Muda','II/b - Pengatur Muda Tk. I','II/c - Pengatur','II/d - Pengatur Tk. I','III/a - Penata Muda','III/b - Penata Muda Tk. I','III/c - Penata','III/d - Penata Tk. I','IV/a - Pembina','IV/b - Pembina Tk. I','IV/c - Pembina Utama Muda','IV/d - Pembina Utama Madya','IV/e - Pembina Utama','V (PPPK)','VI (PPPK)','VII (PPPK)','VIII (PPPK)','IX (PPPK)','X (PPPK)','XI (PPPK)'];
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 let S;
@@ -183,16 +168,16 @@ function cekWali(s){
 }
 
 /* ---------- tampilan ---------- */
-const IC={ringkasan:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',guru:'M15.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM4 21c0-4 3.500-6 8-6s8 2 8 6',siswa:'M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5',impor:'M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3',cetak:'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',atur:'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4'};
-const MENU=[['Utama',[['ringkasan','Ringkasan']]],['Data',[['guru','Data Guru'],['siswa','Data Siswa'],['impor','Import Pegawai']]],['Laporan',[['cetak','Daftar 1 dan Excel']]],['Sistem',[['atur','Pengaturan']]]];
+const IC={ringkasan:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',guru:'M15.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM4 21c0-4 3.500-6 8-6s8 2 8 6',siswa:'M2 9l10-5 10 5-10 5zM6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5',impor:'M12 3v12m0 0l-4-4m4 4l4-4M4 17v3h16v-3',imps:'M4 4h16v16H4zM12 8v8M8 12l4 4 4-4',cetak:'M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z',atur:'M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4'};
+const MENU=[['Utama',[['ringkasan','Ringkasan']]],['Data',[['guru','Data Guru'],['siswa','Data Siswa'],['impor','Import Pegawai'],['imps','Import Siswa']]],['Laporan',[['cetak','Daftar 1 dan Excel']]],['Sistem',[['atur','Pengaturan']]]];
 function nav(){$('#nav').innerHTML=MENU.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(t=>`<button class="nv ${t[0]===view?'on':''}" data-v="${t[0]}"><svg viewBox="0 0 24 24"><path d="${IC[t[0]]}"/></svg><span>${t[1]}</span></button>`).join('')).join('');$('#bSek').textContent=S.cfg.sekolah+' · '+S.cfg.tp}
-function go(v){view=v;nav();const m=$('#main');m.innerHTML=({ringkasan:vRingkasan,guru:vGuru,siswa:vSiswa,atur:vAtur,cetak:vCetak,impor:vImpor})[v]();m.classList.remove('in');void m.offsetWidth;m.classList.add('in');window.scrollTo(0,0);if(v==='impor')prev()}
+function go(v){view=v;nav();const m=$('#main');m.innerHTML=({ringkasan:vRingkasan,guru:vGuru,siswa:vSiswa,atur:vAtur,cetak:vCetak,impor:vImpor,imps:vImpS})[v]();m.classList.remove('in');void m.offsetWidth;m.classList.add('in');window.scrollTo(0,0);if(v==='impor')prev();if(v==='imps')prevS()}
 
 function vRingkasan(){
   const K=kebutuhan(),L=S.siswa.reduce((a,s)=>a+(+s.l||0),0),P=S.siswa.reduce((a,s)=>a+(+s.p||0),0);
   const tot=K.reduce((a,k)=>a+k.kurang,0);
   const masalah=S.siswa.map(s=>[s.nama,cekWali(s)]).filter(x=>x[1]!=='Guru kelas'&&x[0]);
-  return`<div class="head"><div><h2>Ringkasan sekolah</h2><p>Dihitung otomatis per ${fdate(S.cfg.tanggal)}</p></div><button class="btn pri" data-v="cetak">Buka Daftar 1 untuk dicetak</button></div>
+  return`${S.sg||S.ss?'<div class="warn"><b>Sebagian data masih contoh (fiktif).</b> Impor data pegawai dan peserta didik, lalu isi identitas sekolah di Pengaturan. <button class="btn" id="clr">Kosongkan data contoh</button></div>':''}<div class="head"><div><h2>Ringkasan sekolah</h2><p>Dihitung otomatis per ${fdate(S.cfg.tanggal)}</p></div><button class="btn pri" data-v="cetak">Buka Daftar 1 untuk dicetak</button></div>
   <div class="grid stats"><div class="stat"><b>${S.guru.length}</b><span>Pendidik & tenaga kependidikan</span></div><div class="stat"><b>${rombel()}</b><span>Rombongan belajar</span></div><div class="stat"><b>${L+P}</b><span>Peserta didik (${L} L, ${P} P)</span></div><div class="stat"><b style="color:${tot?'var(--bata)':'var(--ok)'}">${tot}</b><span>Guru yang masih kurang</span></div></div>
   <div class="card"><h3>Kebutuhan dan kekurangan guru</h3><p class="sub">Kotak penuh = guru tersedia. Kotak putus-putus = guru yang masih dibutuhkan.</p>
   ${K.map(k=>`<div class="peta"><div class="n">${k.n}<small>${k.note}</small></div>
@@ -217,7 +202,7 @@ function vGuru(){
 function vSiswa(){
   const names=S.guru.map(g=>g.nama).filter(Boolean);
   const f=(i,k,t='text',c='')=>`<input type="${t}" class="${c}" data-t="siswa" data-i="${i}" data-k="${k}" value="${esc(S.siswa[i][k])}">`;
-  return`<div class="head"><div><h2>Peserta didik per rombel</h2><p>Pilih wali kelas dari Data Guru. Kebutuhan guru kelas mengikuti jumlah rombel di sini.</p></div><button class="btn pri" id="addS">Tambah rombel</button></div>
+  return`<div class="head"><div><h2>Peserta didik per rombel</h2><p>Pilih wali kelas dari Data Guru. Kebutuhan guru kelas mengikuti jumlah rombel di sini.</p></div><div style="display:flex;gap:8px"><button class="btn" data-v="imps">Import dari Dapodik</button><button class="btn pri" id="addS">Tambah rombel</button></div></div>
   <div class="tw"><table class="ed" style="min-width:820px"><thead><tr><th>No</th><th>Nama rombel</th><th>Tingkat</th><th>L</th><th>P</th><th>Total</th><th>Wali kelas</th><th>Status wali</th><th>Keterangan</th><th></th></tr></thead><tbody>
   ${S.siswa.map((s,i)=>`<tr><td class="c">${i+1}</td><td>${f(i,'nama')}</td><td>${f(i,'tingkat','number','num')}</td><td>${f(i,'l','number','num')}</td><td>${f(i,'p','number','num')}</td><td class="c" id="tt${i}"><b>${(+s.l||0)+(+s.p||0)}</b></td>
   <td><select data-t="siswa" data-i="${i}" data-k="wali" style="min-width:200px"><option value=""></option>${names.map(n=>`<option ${s.wali===n?'selected':''}>${esc(n)}</option>`).join('')}</select></td>
@@ -228,7 +213,7 @@ function vSiswa(){
 function vAtur(){
   const c=S.cfg,i=(k,l,t='text')=>`<label>${l}<input type="${t}" data-t="cfg" data-k="${k}" value="${esc(c[k])}"></label>`;
   return`<div class="head"><div><h2>Pengaturan</h2><p>Perubahan langsung tersimpan di browser ini.</p></div></div>
-  <div class="card"><h3>Identitas dan tanda tangan</h3><p class="sub">Dipakai pada kop dan blok tanda tangan Daftar 1.</p><div class="form">${i('sekolah','Nama sekolah')}${i('tp','Tahun pelajaran')}${i('tanggal','Tanggal laporan','date')}${i('tempat','Tempat tanda tangan')}${i('kepsek','Nama kepala sekolah')}${i('nip','NIP kepala sekolah')}${i('alamat','Alamat (kop)')}${i('surel','Surel (kop)')}</div></div>
+  <div class="card"><h3>Identitas dan tanda tangan</h3><p class="sub">Dipakai pada kop dan blok tanda tangan Daftar 1.</p><div class="form">${i('sekolah','Nama sekolah')}${i('tp','Tahun pelajaran')}${i('tanggal','Tanggal laporan','date')}${i('tempat','Tempat tanda tangan')}${i('kepsek','Nama kepala sekolah')}${i('nip','NIP kepala sekolah')}${i('pemda','Pemerintah daerah (kop)')}${i('dinas','Dinas (kop)')}${i('alamat','Alamat (kop)')}${i('surel','Surel (kop)')}</div></div>
   <div class="card"><h3>Dasar hitung kebutuhan guru</h3><p class="sub">Kebutuhan = jumlah rombel × JP per minggu ÷ beban guru, dibulatkan, minimal 1 guru.</p><div class="form">${i('jpPjok','JP PJOK per rombel per minggu','number')}${i('jpSunda','JP B. Sunda per rombel per minggu','number')}${i('beban','Beban minimal guru (JP per minggu)','number')}
   <label>Guru rangkap dihitung sebagai guru kelas, PJOK, atau B. Sunda?<select data-t="cfg" data-k="rangkap"><option value="0" ${c.rangkap?'':'selected'}>Tidak (tugasnya mengandung tanda "/")</option><option value="1" ${c.rangkap?'selected':''}>Ya, hitung</option></select></label></div></div>`;
 }
@@ -240,7 +225,7 @@ function vCetak(){
   const sum=k=>rek.reduce((a,r)=>a+r[k],0);
   return`<div class="head"><div><h2>Cetak Daftar 1</h2><p>Excel berisi rumus lengkap, landscape kertas F4. Untuk PDF, pilih "Simpan sebagai PDF" di dialog cetak bila ingin berkas PDF.</p></div><div style="display:flex;gap:8px"><button class="btn gold" id="xl">Unduh Excel (.xlsx)</button><button class="btn pri" onclick="window.print()">Cetak atau simpan PDF</button></div></div>
   <div class="sheet"><div class="doc">
-   <div class="kop">PEMERINTAH KABUPATEN BEKASI<br>DINAS PENDIDIKAN<br><b>${esc(c.sekolah.toUpperCase())}</b><br><span style="font-size:7.5pt">${esc(c.alamat)} | Surel: ${esc(c.surel)}</span></div><hr>
+   <div class="kop">${esc(c.pemda||'PEMERINTAH KABUPATEN')}<br>${esc(c.dinas||'DINAS PENDIDIKAN')}<br><b>${esc(c.sekolah.toUpperCase())}</b><br><span style="font-size:7.5pt">${esc(c.alamat)} | Surel: ${esc(c.surel)}</span></div><hr>
    <div class="kop"><b style="font-size:11pt">DAFTAR 1</b><br><b style="font-size:9pt">KEADAAN PENDIDIK, TENAGA KEPENDIDIKAN, DAN PESERTA DIDIK</b><br><b>BULAN ${isNaN(d)?'':BLN[d.getMonth()].toUpperCase()+' '+d.getFullYear()} | TAHUN PELAJARAN ${esc(c.tp)}</b></div>
    <h4>A. KEADAAN PENDIDIK DAN TENAGA KEPENDIDIKAN</h4>
    <table><tr><th>No</th><th>Nama Lengkap</th><th>NIP</th><th>NUPTK</th><th>L/P</th><th>Tempat Lahir</th><th>Tanggal Lahir</th><th>Usia</th><th>Pendidikan</th><th>Status</th><th>TMT ASN</th><th>Pangkat / Gol. Ruang</th><th>Tugas / Jabatan</th><th>Keterangan</th></tr>
@@ -283,7 +268,7 @@ document.addEventListener('change',e=>{
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='cadangan-daftar1.json';a.click()};
 $('#imp').onclick=()=>$('#file').click();
 $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.guru||!d.siswa||!d.cfg)throw 0;S=d;save();go('ringkasan');toast('Cadangan dibuka')}catch(x){alert('Berkas cadangan tidak valid. Pilih file .json hasil "Simpan cadangan".')}};r.readAsText(f);e.target.value=''};
-$('#rst').onclick=()=>{if(confirm('Semua perubahan akan diganti dengan data awal. Lanjutkan?')){S=JSON.parse(JSON.stringify(SEED));save();go('ringkasan');toast('Data awal dikembalikan')}};
+$('#rst').onclick=()=>{if(confirm('Semua perubahan akan diganti dengan data contoh. Lanjutkan?')){S=JSON.parse(JSON.stringify(SEED));save();go('ringkasan');toast('Data contoh dikembalikan')}};
 go('ringkasan');
 /* ===== XLSX: zip, baca, tulis ===== */
 const te=new TextEncoder(),td=new TextDecoder();
@@ -351,14 +336,14 @@ function save_(blob,name){const a=document.createElement('a');a.href=URL.createO
 function tplXlsx(){const s=new Sh([5,30,14,14,6,22,19,19,22,28,30,12,22,18]);
  s.mg('A1:N1','REKAP DATA PEGAWAI',1).mg('A2:N2',S.cfg.sekolah.toUpperCase(),3).mg('A3:N3','TAHUN '+new Date().getFullYear(),3).mg('A4:N4','Hapus baris contoh, lalu isi mulai baris 6. NIP, NUPTK, dan NIK diketik sebagai teks. Kolom USIA terisi otomatis.',9);
  ['NO','NAMA LENGKAP','Tempat Lahir','Tanggal Lahir','L/P','USIA','NIK','NUPTK','NIP','EMAIL','TUGAS','PENDIDIKAN','GOL. RUANG','KETERANGAN'].forEach((h,i)=>s.p(CN(i)+'5',h,4));
- const ex=[1,'CONTOH NAMA, S.Pd','BEKASI',ser('1990-01-15'),'P',null,'3216000000000001','1234567890123456','199001152020012001','nama@gmail.com','Guru Kelas 1 A','S1','III/a - Penata Muda',''],st=[5,6,6,10,5,5,19,19,19,6,6,5,6,6];
+ const ex=[1,'CONTOH NAMA, S.Pd','KOTA CONTOH',ser('1990-01-15'),'P',null,'0000000000000000','1234567890123456','199001152020012001','nama@contoh.sch.id','Guru Kelas 1 A','S1','III/a - Penata Muda',''],st=[5,6,6,10,5,5,19,19,19,6,6,5,6,6];
  for(let r=6;r<=45;r++)st.forEach((x,i)=>{const c=CN(i)+r;s.p(c,i===5?`=IF(D${r}="","",DATEDIF(D${r},TODAY(),"y")&" Tahun, "&DATEDIF(D${r},TODAY(),"ym")&" Bulan")`:r===6?ex[i]:(i===0?r-5:null),x)});
  return book([{n:'Data Pegawai',sh:s}])}
 
 function xlsxDaftar1(){
- const c=S.cfg,n=S.guru.length,m=S.siswa.length,GD="'Data Guru'!",DS="'Data Siswa'!",D3='Pengaturan!$B$3',mo=BLN.map(b=>`"${b}"`).join(',');
+ const c=S.cfg,n=Math.max(S.guru.length,1),m=Math.max(S.siswa.length,1),GD="'Data Guru'!",DS="'Data Siswa'!",D3='Pengaturan!$B$3',mo=BLN.map(b=>`"${b}"`).join(',');
  const dj=new Sh([4.5,27,20,25,5,11,11.5,11,10,9,10,25,40,11]);dj.grid=0;dj.fh=1;
- dj.mg('A1:N1','PEMERINTAH KABUPATEN BEKASI',2).mg('A2:N2','DINAS PENDIDIKAN',2).mg('A3:N3','=UPPER(Pengaturan!B2)',18).mg('A4:N4','=Pengaturan!B8&"  |  "&Pengaturan!B9',2)
+ dj.mg('A1:N1','=UPPER(Pengaturan!B14)',2).mg('A2:N2','=UPPER(Pengaturan!B15)',2).mg('A3:N3','=UPPER(Pengaturan!B2)',18).mg('A4:N4','=Pengaturan!B8&"  |  "&Pengaturan!B9',2)
   .mg('A6:N6','DAFTAR 1',3).mg('A7:N7','KEADAAN PENDIDIK, TENAGA KEPENDIDIKAN, DAN PESERTA DIDIK',3).mg('A8:N8',`="BULAN "&UPPER(CHOOSE(MONTH(${D3}),${mo}))&" "&YEAR(${D3})&"  |  TAHUN PELAJARAN "&Pengaturan!$B$4`,3).mg('A10:N10','A. KEADAAN PENDIDIK DAN TENAGA KEPENDIDIKAN',8);
  dj.h[3]=22;dj.h[11]=26;
  ['No','Nama Lengkap','NIP','NUPTK','L/P','Tempat Lahir','Tanggal Lahir','Usia','Pendidikan','Status','TMT ASN','Pangkat / Gol. Ruang','Tugas / Jabatan','Keterangan'].forEach((h,i)=>{dj.p(CN(i)+'11',h,4).p(CN(i)+'12',i+1,5)});
@@ -372,7 +357,7 @@ function xlsxDaftar1(){
  [['A','No'],['B','Nama Rombel'],['C','Tingkat Kelas'],['D','Wali Kelas']].forEach(([k,v])=>dj.mg(`${k}${T+1}:${k}${T+2}`,v,4));
  dj.mg(`E${T+1}:G${T+1}`,'Jumlah Siswa',4);['L','P','Total'].forEach((v,i)=>dj.p('EFG'[i]+(T+2),v,4));
  dj.mg(`I${T+1}:J${T+2}`,'Status',4).mg(`K${T+1}:M${T+1}`,'Jenis Kelamin',4).mg(`N${T+1}:N${T+2}`,'Jumlah',4);['L','P','Belum diisi'].forEach((v,i)=>dj.p('KLM'[i]+(T+2),v,4));
- for(let j=0;j<m;j++){const r=T+3+j,s=2+j,q=k=>`=IF(${DS}$B${s}="","",${DS}${k}${s})`,y=/^Sementara/.test(S.siswa[j].ket||'')?17:5;
+ for(let j=0;j<m;j++){const r=T+3+j,s=2+j,q=k=>`=IF(${DS}$B${s}="","",${DS}${k}${s})`,y=/^Sementara/.test(S.siswa[j]?.ket||'')?17:5;
   dj.p('A'+r,`=IF(${DS}$B${s}="","",${j+1})`,5).p('B'+r,q('B'),6).p('C'+r,q('C'),5).p('D'+r,q('G'),6).p('E'+r,q('D'),y).p('F'+r,q('E'),y).p('G'+r,`=IF(B${r}="","",E${r}+F${r})`,5)}
  const TR=T+3+m;dj.mg(`A${TR}:D${TR}`,'JUMLAH SELURUHNYA',7);['E','F','G'].forEach(k=>dj.p(k+TR,`=SUM(${k}${T+3}:${k}${TR-1})`,7));
  dj.mg(`A${TR+1}:G${TR+1}`,`=IF(COUNTIF(${DS}$H$2:$H$200,"Sementara*")>0,"Sel kuning: pembagian L/P sementara, sesuaikan di sheet Data Siswa.","")`,9);
@@ -395,7 +380,7 @@ function xlsxDaftar1(){
  ['No','Nama Rombel','Tingkat','L','P','Total','Wali Kelas','Keterangan'].forEach((h,i)=>ds.p(CN(i)+'1',h,4));
  S.siswa.forEach((x,i)=>{const r=i+2;ds.p('A'+r,i+1,5).p('B'+r,x.nama,6).p('C'+r,+x.tingkat||0,5).p('D'+r,+x.l||0,5).p('E'+r,+x.p||0,5).p('F'+r,`=D${r}+E${r}`,5).p('G'+r,x.wali,6).p('H'+r,x.ket,6)});
  const pg=new Sh([34,48]);pg.mg('A1:B1','PENGATURAN LAPORAN (sel kuning boleh diubah)',3);
- [['Nama Sekolah',c.sekolah,13],['Tanggal Laporan',ser(c.tanggal),14],['Tahun Pelajaran',c.tp,13],['Tempat Tanda Tangan',c.tempat,13],['Nama Kepala Sekolah',c.kepsek,13],['NIP Kepala Sekolah',c.nip,13],['Alamat (kop)',c.alamat,13],['NPSN / Surel (kop)','Surel: '+c.surel,13],['JP PJOK per rombel/minggu',+c.jpPjok,13],['JP B. Sunda per rombel/minggu',+c.jpSunda,13],['Beban minimal guru (JP/minggu)',+c.beban,13],['Guru rangkap dihitung? (Ya/Tidak)',c.rangkap?'Ya':'Tidak',13]]
+ [['Nama Sekolah',c.sekolah,13],['Tanggal Laporan',ser(c.tanggal),14],['Tahun Pelajaran',c.tp,13],['Tempat Tanda Tangan',c.tempat,13],['Nama Kepala Sekolah',c.kepsek,13],['NIP Kepala Sekolah',c.nip,13],['Alamat (kop)',c.alamat,13],['NPSN / Surel (kop)','Surel: '+c.surel,13],['JP PJOK per rombel/minggu',+c.jpPjok,13],['JP B. Sunda per rombel/minggu',+c.jpSunda,13],['Beban minimal guru (JP/minggu)',+c.beban,13],['Guru rangkap dihitung? (Ya/Tidak)',c.rangkap?'Ya':'Tidak',13],['Pemerintah Daerah (kop)',c.pemda||'PEMERINTAH KABUPATEN',13],['Dinas (kop)',c.dinas||'DINAS PENDIDIKAN',13]]
   .forEach((x,i)=>pg.p('A'+(i+2),x[0],6).p('B'+(i+2),x[1],x[2]));
  return book([{n:'Daftar 1',sh:dj},{n:'Data Guru',sh:dg},{n:'Data Siswa',sh:ds},{n:'Pengaturan',sh:pg,ex:'<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="B13"><formula1>"Ya,Tidak"</formula1></dataValidation></dataValidations>'}],`'Daftar 1'!$A$1:$N$${S0+6}`)}
 
@@ -413,7 +398,7 @@ function prev(){const P=$('#prev');if(!P)return;if(!PEND){P.innerHTML='';return}
  <div class="tw" style="max-height:320px"><table class="ed" style="min-width:0"><thead><tr><th>Nama</th><th>NIP</th><th>Tugas</th><th>Status</th></tr></thead><tbody>${rows.map(x=>`<tr><td style="padding:6px 8px">${esc(x.r.nama)}</td><td>${esc(x.r.nip||'-')}</td><td>${esc(x.r.tugas)}</td><td><span class="tag ${x.o?'c':'n'}">${x.o?'Diperbarui':'Baru'}</span></td></tr>`).join('')}</tbody></table></div>
  <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-imp="merge">Gabungkan ke data</button><button class="btn" data-imp="replace">Ganti semua data</button><button class="btn" data-imp="cancel">Batal</button></div></div>`}
 async function handleFile(f){if(!f)return;try{PEND=parseGuru(await readXlsx(await f.arrayBuffer()));if(!PEND.length)throw new Error('tidak ada baris pegawai yang terbaca');prev()}catch(e){PEND=null;prev();$('#prev').innerHTML=`<div class="warn" style="margin-top:14px">Berkas tidak bisa dibaca: ${esc(e.message||e)}. Pastikan formatnya .xlsx dan sesuai template.</div>`}}
-function applyImp(mode){const up=$('#optT')?.checked,old=S.guru,res=mode==='replace'?[]:old.map(g=>({...g}));
+function applyImp(mode){if(S.sg){S.guru=[];if(S.ss){S.siswa=[];S.ss=false}else S.siswa.forEach(x=>{if(/^GURU CONTOH/.test(x.wali))x.wali=''});S.sg=false}const up=$('#optT')?.checked,old=S.guru,res=mode==='replace'?[]:old.map(g=>({...g}));
  for(const r of PEND){const o=findG(old,r);if(o&&o.nama!==r.nama)S.siswa.forEach(s=>{if(s.wali===o.nama)s.wali=r.nama});
   const nv={};for(const k in r)if(r[k]!==''&&(k!=='tugas'||mode==='replace'||!o||up))nv[k]=r[k];
   if(mode!=='replace'&&o)Object.assign(res[old.indexOf(o)],nv);else res.push(Object.assign({pend:'',gol:'',ket:'',tl:'',tgl:'',lp:'',nik:'',nuptk:'',nip:'',email:'',tugas:''},mode==='replace'?o||{}:{},nv))}
@@ -426,6 +411,38 @@ document.addEventListener('click',e=>{
   if(md==='replace'&&!confirm('Semua data guru diganti isi berkas. Lanjutkan?'))return;const n=PEND.length;applyImp(md);PEND=null;go('guru');toast(n+' pegawai diimpor')}});
 document.addEventListener('change',e=>{if(e.target.id==='xf')handleFile(e.target.files[0])});
 ['dragover','dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest('#dz');if(!z)return;e.preventDefault();z.classList.toggle('ov',t==='dragover');if(t==='drop')handleFile(e.dataTransfer.files[0])}));
+
+/* ===== Import peserta didik (format Dapodik) ===== */
+let PS=null;
+const key=n=>String(n).replace(/\s+/g,' ').trim().toUpperCase();
+const srt=(a,b)=>(+a.tingkat||0)-(+b.tingkat||0)||String(a.nama).localeCompare(b.nama,'id',{numeric:true});
+function parseSiswa(rows){
+ const isJK=c=>/^\s*(jk|jenis kelamin)\s*$/i.test(String(c??'')),isRb=c=>/rombel/i.test(String(c??''));
+ const h=rows.findIndex(r=>r&&r.some(isJK)&&r.some(isRb));
+ if(h<0)throw new Error('kolom JK dan Rombel Saat Ini tidak ditemukan. Gunakan unduhan Daftar Peserta Didik dari Dapodik');
+ const jk=rows[h].findIndex(isJK),rb=rows[h].findIndex(isRb),m={};let tot=0,lewat=0;
+ for(const r of rows.slice(h+1)){if(!r)continue;const j=String(r[jk]??'').trim().toUpperCase().charAt(0),n=String(r[rb]??'').replace(/\s+/g,' ').trim();
+  if(j!=='L'&&j!=='P')continue;if(!n){lewat++;continue}
+  const o=m[key(n)]??={nama:n,l:0,p:0,tingkat:+(/\d+/.exec(n)||[0])[0]};o[j.toLowerCase()]++;tot++}
+ return{list:Object.values(m).sort(srt),tot,lewat}}
+function vImpS(){return`<div class="head"><div><h2>Import peserta didik</h2><p>Unggah unduhan Daftar Peserta Didik dari Dapodik (.xlsx), tanpa diubah formatnya.</p></div></div>
+<label class="drop" id="dzs" for="xs"><b>Tarik berkas Dapodik ke sini</b><br>atau klik untuk memilih file<input id="xs" type="file" accept=".xlsx" hidden></label>
+<p class="sub" style="margin-top:12px">Berkas diproses di browser ini. Yang disimpan hanya jumlah L dan P per rombel, bukan nama, NIK, alamat, atau data orang tua.</p><div id="prevS"></div>`}
+function prevS(){const P=$('#prevS');if(!P)return;if(!PS){P.innerHTML='';return}
+ const old=S.ss?[]:S.siswa,sisa=old.filter(o=>!PS.list.some(x=>key(x.nama)===key(o.nama)));
+ P.innerHTML=`<div class="card"><h3>Pratinjau: ${PS.tot} siswa di ${PS.list.length} rombel</h3>${PS.lewat?`<div class="warn">${PS.lewat} siswa tanpa rombel dilewati.</div>`:''}${sisa.length?`<div class="warn">Rombel di aplikasi yang tidak ada di berkas: ${sisa.map(x=>esc(x.nama)).join(', ')}. "Terapkan" akan menghapusnya.</div>`:''}
+ <div class="tw"><table class="ed" style="min-width:0"><thead><tr><th>Rombel</th><th>L</th><th>P</th><th>Total</th><th>Wali kelas</th></tr></thead><tbody>${PS.list.map(x=>`<tr><td>${esc(x.nama)}</td><td class="c">${x.l}</td><td class="c">${x.p}</td><td class="c"><b>${x.l+x.p}</b></td><td>${esc(old.find(o=>key(o.nama)===key(x.nama))?.wali||'-')}</td></tr>`).join('')}</tbody></table></div>
+ <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn pri" data-imps="replace">Terapkan</button>${sisa.length?'<button class="btn" data-imps="merge">Terapkan, rombel lain tetap disimpan</button>':''}<button class="btn" data-imps="cancel">Batal</button></div></div>`}
+async function handleSiswa(f){if(!f)return;try{PS=parseSiswa(await readXlsx(await f.arrayBuffer()));if(!PS.tot)throw new Error('tidak ada data peserta didik yang terbaca');prevS()}catch(e){PS=null;$('#prevS').innerHTML=`<div class="warn">Berkas tidak bisa dibaca: ${esc(e.message||e)}.</div>`}}
+function applyImpS(mode){const old=S.ss?[]:S.siswa;
+ const res=PS.list.map(x=>{const o=old.find(s=>key(s.nama)===key(x.nama));return{nama:x.nama,tingkat:x.tingkat,l:x.l,p:x.p,wali:o?.wali||'',ket:/^Sementara/.test(o?.ket||'')?'':(o?.ket||'')}});
+ if(mode==='merge')res.push(...old.filter(o=>!res.some(x=>key(x.nama)===key(o.nama))));
+ S.siswa=res.sort(srt);S.ss=false;save()}
+document.addEventListener('click',e=>{
+ const im=e.target.closest('[data-imps]');if(im){const md=im.dataset.imps;if(md!=='cancel'){const n=PS.tot;applyImpS(md);PS=null;go('siswa');toast(n+' siswa diimpor')}else{PS=null;prevS()}}
+ if(e.target.id==='clr'&&confirm('Hapus data contoh? Data yang sudah diimpor tidak ikut terhapus.')){if(S.sg)S.guru=[];if(S.ss)S.siswa=[];S.sg=S.ss=false;save();go('ringkasan')}});
+document.addEventListener('change',e=>{if(e.target.id==='xs'){handleSiswa(e.target.files[0]);e.target.value=''}});
+['dragover','dragleave','drop'].forEach(t=>document.addEventListener(t,e=>{const z=e.target.closest&&e.target.closest('#dzs');if(!z)return;e.preventDefault();z.classList.toggle('ov',t==='dragover');if(t==='drop')handleSiswa(e.dataTransfer.files[0])}));
 
 </script>
 </body>
